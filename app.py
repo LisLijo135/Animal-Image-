@@ -49,14 +49,21 @@ def preprocess_image(image):
     """
     Preprocesses the uploaded image to the required format for the model.
     """
-    # --- THIS IS THE FIX ---
-    # Ensure the image is in RGB format (3 channels) before resizing.
+    # --- THIS IS THE ROBUST FIX ---
+    # Step 1: Ensure the image is in RGB format (3 channels).
+    # This is the most critical step to prevent the shape mismatch error.
     if image.mode != 'RGB':
         image = image.convert('RGB')
         
+    # Step 2: Resize the image to the size the model expects.
     image = image.resize((224, 224))
+
+    # Step 3: Convert the image to a NumPy array.
     image_array = np.array(image)
+
+    # Step 4: Add a batch dimension for the model.
     image_array = np.expand_dims(image_array, axis=0)
+    
     return image_array
 
 # --- Main Application ---
