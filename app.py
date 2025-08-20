@@ -49,7 +49,8 @@ def preprocess_image(image):
     """
     Preprocesses the uploaded image to the required format for the model.
     """
-    # Ensure the image is in RGB format (3 channels)
+    # --- THIS IS THE FIX ---
+    # Ensure the image is in RGB format (3 channels) before resizing.
     if image.mode != 'RGB':
         image = image.convert('RGB')
         
@@ -96,7 +97,6 @@ if uploaded_file is not None:
                 st.subheader(f"I'm pretty sure it's a {top_label.capitalize()}!")
                 st.write("Here are the top 3 possibilities I considered:")
 
-                # --- THIS IS THE NEW DISPLAY SECTION ---
                 # Display the results as a vertical list
                 for label, conf in top_predictions:
                     st.write(f"- **{label.capitalize()}**: {conf:.2%}")
